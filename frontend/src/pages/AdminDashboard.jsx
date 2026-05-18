@@ -181,7 +181,7 @@ export default function AdminDashboard() {
             <div className="admin-list">
               {portfolio.map((item) => (
                 <article key={item.id} className="admin-item with-image">
-                  <img src={item.imageUrl} alt={item.title} />
+                  <img src={item.imageUrl} alt={item.title} loading="lazy" />
                   <div>
                     <h4>{item.title}</h4>
                     <p>{item.category}</p>

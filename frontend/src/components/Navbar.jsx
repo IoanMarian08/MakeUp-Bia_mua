@@ -1,5 +1,5 @@
 import { Menu, Sparkles, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 
 const links = [
@@ -14,6 +14,15 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
+
   return (
     <header className="site-header">
       <nav className="navbar container">
@@ -26,11 +35,17 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <button className="icon-button mobile-toggle" onClick={() => setOpen((value) => !value)} aria-label="Toggle menu">
+        <button
+          className="icon-button mobile-toggle"
+          onClick={() => setOpen((value) => !value)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+        >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <div className={`nav-links ${open ? 'is-open' : ''}`}>
+        <div className={`nav-links ${open ? 'is-open' : ''}`} id="primary-navigation">
           {links.map((link) => (
             <NavLink key={link.path} to={link.path} onClick={() => setOpen(false)}>
               {link.label}

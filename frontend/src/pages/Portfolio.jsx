@@ -15,6 +15,22 @@ export default function Portfolio() {
     getPortfolioItems().then(setItems).finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    if (!activeItem) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setActiveItem(null);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [activeItem]);
+
   const filtered = useMemo(
     () => (category === 'All' ? items : items.filter((item) => item.category === category)),
     [category, items],
@@ -45,12 +61,12 @@ export default function Portfolio() {
       </div>
 
       {activeItem && (
-        <div className="lightbox" onClick={() => setActiveItem(null)}>
+        <div className="lightbox" onClick={() => setActiveItem(null)} role="dialog" aria-modal="true">
           <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
             <button className="icon-button lightbox-close" onClick={() => setActiveItem(null)} aria-label="Close image">
               <X size={22} />
             </button>
-            <img src={activeItem.imageUrl} alt={activeItem.title} />
+            <img src={activeItem.imageUrl} alt={activeItem.title} loading="lazy" />
             <div>
               <span className="eyebrow">{activeItem.category}</span>
               <h3>{activeItem.title}</h3>

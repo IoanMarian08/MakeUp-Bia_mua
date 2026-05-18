@@ -102,6 +102,8 @@ Default local URLs:
 - Backend: `http://localhost:5000`
 - Health check: `http://localhost:5000/api/health`
 
+If port `5000` is already in use during development, the backend automatically tries the next available ports and prints the final URL. If it starts on a different port, update `frontend/.env` so `VITE_API_BASE_URL` points to that port.
+
 ## Frontend Environment Variables
 
 Copy `frontend/.env.example` to `frontend/.env`.
@@ -216,4 +218,3 @@ npm run build
 ```
 
 This builds the frontend app.
-

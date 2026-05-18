@@ -33,6 +33,7 @@ export default function Home() {
           <img
             src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1300&q=90"
             alt="Editorial make-up look"
+            loading="eager"
           />
           <div className="hero-note">
             <Sparkles size={18} />

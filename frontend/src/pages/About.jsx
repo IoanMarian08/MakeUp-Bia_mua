@@ -11,6 +11,7 @@ export default function About() {
           <img
             src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=90"
             alt="Make-up artist portrait"
+            loading="lazy"
           />
         </div>
         <div>
