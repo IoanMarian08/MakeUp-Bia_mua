@@ -200,16 +200,12 @@ The backend owns API routes, request validation, centralized error handling, ser
 
 ## Vercel Deployment
 
-The project includes `vercel.json` with:
+The project includes `vercel.json` configured for Vercel Services:
 
-- Build command: `npm run vercel-build`
-- Output directory: `frontend/dist`
-- SPA fallback to `index.html`
-- `/api/*` rewrite to `api/index.js`
+- `frontend` service: Vite app mounted at `/`
+- `backend` service: Express API mounted at `/api`
 
-For frontend-only deployment, Vercel builds the Vite app from `frontend/`.
-
-For backend API deployment on Vercel, `api/index.js` exports the Express app from `backend/src/index.js`. Add backend environment variables in Vercel Project Settings if you want Firebase Admin in production.
+When importing the repository in Vercel, choose the `Services` application preset. Add frontend and backend environment variables in Vercel Project Settings. If Firebase Admin is not configured, the backend falls back to in-memory development data.
 
 ## Build
 
